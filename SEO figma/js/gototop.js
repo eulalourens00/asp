@@ -1,0 +1,1 @@
+document.querySelector('.footer-top-btn').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
