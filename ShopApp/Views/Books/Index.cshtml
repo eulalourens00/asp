@@ -1,0 +1,51 @@
+﻿@model IEnumerable<ShopApp.Models.Book>
+
+@{
+    ViewData["Title"] = "Каталог книг";
+}
+
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4">Наш Книжный Магазин</h1>
+        <p class="lead">Лучшие произведения Стивена Кинга и Харуки Мураками</p>
+    </div>
+
+    <div class="row">
+        @foreach (var book in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <!-- Картинка книги -->
+                    <img src="@book.ImageUrl" class="card-img-top" alt="@book.Title" style="height: 400px; object-fit: cover; border-radius: 5px 5px 0 0;">
+
+                    <div class="card-body d-flex flex-column bg-light">
+                        <h4 class="card-title fw-bold">@book.Title</h4>
+                        <h6 class="card-subtitle mb-2 text-muted">@book.Author</h6>
+                        <p class="card-text text-secondary" style="font-size: 0.9rem;">@book.Description</p>
+
+                        <div class="mt-auto pt-3 border-top">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="fs-4 fw-bold text-success">@book.Price ₽</span>
+                            </div>
+                            <!-- Кнопка корзины -->
+                            <button class="btn btn-primary w-100" onclick="buyBook('@book.Title')">В корзину</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Скрипт для поп-апа (заглушка покупки) -->
+@section Scripts {
+    <script>
+        function buyBook(title) {
+            // Тут в будущем можно сделать красивое модальное окно (поп-ап)
+            // Пока просто имитируем покупку
+            if(confirm('Вы добавили книгу "' + title + '" в корзину!\n\nПерейти к оформлению?')) {
+                alert('Заказ успешно оформлен! Спасибо за покупку! 🎉');
+            }
+        }
+    </script>
+}
