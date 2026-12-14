@@ -12,17 +12,19 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
 builder.Services.AddIdentity<IdentityUser, IdentityRole>(options => {
     options.SignIn.RequireConfirmedAccount = false;
+    options.SignIn.RequireConfirmedEmail = false;
+    options.SignIn.RequireConfirmedPhoneNumber = false;
 
-    // ÎÒÊËŞ×ÀÅÌ ÑÒĞÎÃÈÅ ÏĞÎÂÅĞÊÈ ÏÀĞÎËß
     options.Password.RequireDigit = false;
     options.Password.RequireLowercase = false;
     options.Password.RequireUppercase = false;
     options.Password.RequireNonAlphanumeric = false;
-    options.Password.RequiredLength = 4; // Ìèíèìóì 4 ñèìâîëà
+    options.Password.RequiredLength = 4;
     options.User.RequireUniqueEmail = false;
 })
 .AddRoles<IdentityRole>()
 .AddDefaultUI()
+.AddDefaultTokenProviders()
 .AddEntityFrameworkStores<ApplicationDbContext>();
 
 var app = builder.Build();

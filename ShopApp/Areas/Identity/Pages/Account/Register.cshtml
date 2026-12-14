@@ -4,31 +4,31 @@
     ViewData["Title"] = "Регистрация";
 }
 
-<h1>@ViewData["Title"]</h1>
-<div class="row">
-    <div class="col-md-4">
-        <form method="post">
-            @Html.AntiForgeryToken()
-            <h2>Создать новый аккаунт.</h2>
-            <hr />
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" />
-                <label asp-for="Input.Email" class="form-label">Email</label>
-                <span asp-validation-for="Input.Email" class="text-danger"></span>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h2 class="text-center mb-4">Регистрация</h2>
+                    <form method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="form-floating mb-3">
+                            <input name="Input.Email" class="form-control" placeholder="name@example.com" />
+                            <label for="Input_Email">Email</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input name="Input.Password" class="form-control" placeholder="password" type="password" />
+                            <label for="Input_Password">Пароль</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input name="Input.ConfirmPassword" class="form-control" placeholder="password" type="password" />
+                            <label for="Input_ConfirmPassword">Подтвердите пароль</label>
+                        </div>
+                        <button type="submit" class="w-100 btn btn-lg btn-primary">Зарегистрироваться</button>
+                    </form>
+                </div>
             </div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" />
-                <label asp-for="Input.Password" class="form-label">Пароль</label>
-                <span asp-validation-for="Input.Password" class="text-danger"></span>
-            </div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" />
-                <label asp-for="Input.ConfirmPassword" class="form-label">Подтвердите пароль</label>
-                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
-            </div>
-            <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary">Зарегистрироваться</button>
-        </form>
+        </div>
     </div>
 </div>
 

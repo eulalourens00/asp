@@ -1,0 +1,46 @@
+﻿@model ShopApp.Models.Book
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container mt-5">
+    <div class="row">
+
+        <div class="col-md-5">
+            <div class="p-3 bg-light rounded shadow-sm" style="display: flex; justify-content: center; align-items: center; min-height: 450px;">
+                <img src="@Model.ImageUrl" class="img-fluid" alt="@Model.Title" style="max-height: 420px; object-fit: contain;">
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <h1 class="fw-bold">@Model.Title</h1>
+            <h4 class="text-muted mb-4">@Model.Author</h4>
+
+            <hr />
+
+            <p class="fs-5" style="white-space: pre-line;">@Model.Description</p>
+
+            <hr />
+
+            <div class="d-flex align-items-center justify-content-between mt-4">
+                <span class="display-6 fw-bold text-success">@Model.Price ₽</span>
+                <form asp-controller="Cart" asp-action="Add" method="post">
+                    <input type="hidden" name="bookId" value="@Model.Id" />
+                    <button type="submit" class="btn btn-primary w-100 mt-2">В корзину</button>
+                </form>
+            </div>
+
+            <a asp-action="Index" class="btn btn-outline-secondary mt-3">← Назад к каталогу</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function buyBook(title) {
+            if(confirm('Вы добавили книгу "' + title + '" в корзину!\n\nПерейти к оформлению?')) {
+                alert('Заказ успешно оформлен! Спасибо за покупку! 🎉');
+            }
+        }
+    </script>
+}

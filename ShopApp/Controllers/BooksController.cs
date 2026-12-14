@@ -21,6 +21,16 @@ namespace ShopApp.Controllers
             var books = _context.Books.ToList();
             return View(books);
         }
+        // ДЕТАЛИ
+        public IActionResult Details(int id)
+        {
+            var book = _context.Books.Find(id);
+            if (book == null)
+            {
+                return NotFound();
+            }
+            return View(book);
+        }
 
         // АДМИНКА
 
