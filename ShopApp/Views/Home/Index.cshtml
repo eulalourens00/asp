@@ -2,25 +2,24 @@
     ViewData["Title"] = "Главная";
 }
 
-<div class="container mt-4">
-    <div class="row align-items-center g-4">
+<div class="container mt-3">
+    <div class="hero-split fade-in-up">
+        <div class="hero-image-col">
+            <img src="https://i.pinimg.com/736x/44/37/d1/4437d11bde32af12cdee4f35dd7e3d60.jpg"
+                 alt="Стивен Кинг" />
+        </div>
+        <div class="hero-right-col">
+            <h1 class="hero-title">Книжный магазин</h1>
+            <p class="hero-subtitle">Лучшие произведения Стивена Кинга</p>
 
-        <div class="col-md-6">
-            <div class="rounded-4 shadow-sm overflow-hidden" style="background-color: #1a1a1a;">
-                <img src="https://i.pinimg.com/736x/44/37/d1/4437d11bde32af12cdee4f35dd7e3d60.jpg"
-                     alt="Стивен Кинг"
-                     class="img-fluid w-100"
-                     style="max-height: 600px; object-fit: contain; display: block;" />
+            <div class="hero-actions">
+                <a asp-controller="Books" asp-action="Index" class="btn btn-primary hero-btn">
+                    Каталог
+                </a>
+                <a asp-controller="Cart" asp-action="Index" class="btn hero-btn hero-btn-outline">
+                    <i class="bi bi-bag me-2"></i> Корзина
+                </a>
             </div>
         </div>
-
-        <div class="col-md-6">
-            <h1 class="display-4 fw-bold mb-3">Книжный магазин</h1>
-            <p class="fs-4 text-muted mb-4">Лучшие произведения Стивена Кинга</p>
-            <a asp-controller="Books" asp-action="Index" class="btn btn-lg btn-primary px-5 py-3">
-                Перейти в каталог
-            </a>
-        </div>
-
     </div>
 </div>
